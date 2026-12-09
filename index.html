@@ -108,6 +108,8 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
   .row{grid-template-columns:52px 1fr;}.row .no{display:none}.row .go{grid-column:2}
   nav{display:none}
 }
+.steps.miro-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){.steps.miro-steps{grid-template-columns:1fr;gap:18px}}
 </style>
 </head>
 <body>
@@ -153,13 +155,13 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
         <div class="meta"><span>Windows</span>·<span>Gmail, Outlook, web.de, GMX</span>·<span>Version 1.1.2</span></div></div>
       <span class="go">Ansehen <svg class="i"><use href="#arrow"/></svg></span>
     </a>
-    <a class="row" id="miro" href="https://miro-windows-download.woollybee37.chatgpt.site/Miro-Windows-x64.zip" download="Miro-Windows-x64.zip">
+    <a class="row" href="#miro">
       <span class="no">02</span>
       <span class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7L17 7.5h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.8" r="3.3"/></svg></span>
       <div><h3>Miro</h3><p>Eigene Fotos lokal sortieren, bearbeiten und daraus Fotobücher oder kurze Erinnerungsfilme erstellen.</p>
         <div class="meta"><span>Windows 64 Bit</span>·<span>Testversion 0.14.0</span>·<span>ZIP, 5,5 MB</span></div>
-        <p class="meta">ZIP entpacken, Miro.exe starten und einen Fotoordner verbinden. Noch nicht digital signiert.</p></div>
-      <span class="go">Für Windows herunterladen <svg class="i" aria-hidden="true"><use href="#down"/></svg></span>
+      </div>
+      <span class="go">Ansehen <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
     </a>
     <div class="row later">
       <span class="no">03</span>
@@ -206,6 +208,63 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
       <div><h4><svg class="i"><use href="#lock"/></svg>Verschlüsselt gespeichert</h4><p>Passwörter liegen mit Windows-Verschlüsselung unter deinem Benutzerkonto.</p></div>
       <div><h4><svg class="i"><use href="#undo"/></svg>Alles umkehrbar</h4><p>„Löschen“ heißt Papierkorb, „Ablegen“ heißt Ordner „Aufgeräumt“. Nichts ist endgültig.</p></div>
     </div>
+  </section>
+
+  <section id="miro" class="detail" aria-labelledby="miro-title">
+    <div class="kicker">02 · Miro</div>
+    <h2 class="big" id="miro-title">Vom Fotoordner zum eigenen Fotobuch.</h2>
+    <div class="dgrid">
+      <div>
+        <p class="intro">Finde deine Lieblingsbilder wieder, verbessere sie und gestalte daraus ein Fotobuch oder einen kurzen Film. Du arbeitest direkt mit deinen eigenen Fotos auf dem PC.</p>
+        <ul class="feat">
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Fotos wiederfinden</b> · Ordner verbinden und nach Dateinamen, Datum oder Stichwörtern suchen. GPS-Fotos erscheinen auf der Karte.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Bilder aussortieren und verbessern</b> · Duplikat- und Qualitätshinweise helfen bei der Auswahl. Korrekturen und Ausschnitte verändern die Originale nicht.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Fotobücher gestalten</b> · Einen Entwurf mit Cover und Kapiteln automatisch anlegen, Seiten anpassen und als Vorschau-PDF speichern.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Druck vorbereiten</b> · Für zwei unterstützte Saal-Digital-Formate gibt es ein separates Paket mit Umschlag und Innenteil. Vor der Bestellung die Shop-Vorschau prüfen.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Erinnerungsfilm erstellen</b> · Ausgewählte Fotos mit Musik als kurzen Film in Hoch- oder Querformat zusammenstellen.</span></li>
+        </ul>
+        <a class="btn" href="https://miro-windows-download.woollybee37.chatgpt.site/Miro-Windows-x64.zip" download="Miro-Windows-x64.zip"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Für Windows herunterladen <small>ZIP · 5,5 MB</small></a>
+        <p class="under">Windows 64 Bit (Intel/AMD) · Portable Testversion 0.14.0 · Noch nicht digital signiert.</p>
+      </div>
+      <figure class="frame">
+        <svg viewBox="0 0 640 480" width="640" height="480" aria-hidden="true" style="display:block;width:100%;height:auto">
+          <defs>
+            <linearGradient id="miro-preview-sky" x2="0%" y2="100%"><stop stop-color="#becbd3"/><stop offset="1" stop-color="#f0dbc1"/></linearGradient>
+            <linearGradient id="miro-preview-water" x2="0%" y2="100%"><stop stop-color="#758b81"/><stop offset="1" stop-color="#c1bba4"/></linearGradient>
+          </defs>
+          <rect x="17" y="12" width="606" height="445" rx="14" fill="#e1d8c6"/>
+          <rect x="10" y="5" width="620" height="445" rx="14" fill="#faf7ef" stroke="#d8cfbe"/>
+          <path d="M37 68h566" stroke="#d8cfbe"/>
+          <rect x="37" y="26" width="26" height="26" rx="6" fill="#1f5c47"/>
+          <path d="M42 35h5l2-3h4l2 3h4v11H42z" fill="none" stroke="#faf7ef"/><circle cx="50.5" cy="40" r="3" stroke="#faf7ef" fill="none"/>
+          <text x="74" y="46" font-family="Georgia, serif" font-size="21" fill="#1d1b18">Miro</text>
+          <text x="37" y="118" font-family="Georgia, serif" font-size="35" fill="#1d1b18">Fotobuch</text>
+          <text x="39" y="151" font-family="system-ui, sans-serif" font-size="13" fill="#4a463f">In der Vorschau: Cover und erste Seite</text>
+          <rect x="39" y="178" width="277" height="243" rx="3" fill="#e9dfcb"/>
+          <rect x="324" y="178" width="277" height="243" rx="3" fill="#fffdf8"/>
+          <rect x="60" y="197" width="235" height="151" fill="url(#miro-preview-sky)"/>
+          <circle cx="117" cy="239" r="16" fill="#f3e1b5"/>
+          <path d="M60 295l79-57 26 24 32-37 98 68v24H60z" fill="#7c8a83"/>
+          <path d="M60 306l53-29 34 8 24-9 33 11 51-20 40 22v31H60z" fill="#506c60"/>
+          <rect x="60" y="311" width="235" height="37" fill="url(#miro-preview-water)"/>
+          <path d="M91 325h123m-70 11h81" stroke="#e0dac5" stroke-opacity=".6"/>
+          <text x="177" y="384" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#243b31">Unser Sommer</text>
+          <rect x="347" y="197" width="230" height="120" fill="#c6ccbd"/>
+          <path d="M347 297l84-74 41 36 27-26 78 54v30H347z" fill="#7c907f"/>
+          <path d="M347 292l63-14 40 15 33-11 38 14 56-23v44H347z" fill="#4e6b58"/>
+          <text x="347" y="351" font-family="Georgia, serif" font-size="20" fill="#243b31">Am See</text>
+          <path d="M347 367h132m-132 10h89" stroke="#bcb4a2" stroke-width="2"/>
+        </svg>
+        <figcaption class="cap">So ist ein Buchentwurf aufgebaut: Cover, Seiten und Kapitel. Schematische Vorschau.</figcaption>
+      </figure>
+    </div>
+    <div class="label" style="margin-top:60px"><h2>Mit eigenen Fotos starten</h2><small>Kein Konto nötig</small></div>
+    <div class="steps miro-steps">
+      <div><span class="n">1</span><h4>Entpacken und starten</h4><p>ZIP entpacken und Miro.exe doppelklicken. Miro öffnet sich im Browser, läuft aber nur auf deinem PC.</p></div>
+      <div><span class="n">2</span><h4>Fotoordner verbinden</h4><p>In Edge oder Chrome unter „Fotos“ einen lokalen Ordner auswählen. Miro liest ihn nur. Nichts wird hochgeladen oder geändert.</p></div>
+      <div><span class="n">3</span><h4>Fotobuch entwerfen</h4><p>Lieblingsbilder wählen, ein Buch entwerfen lassen und das Vorschau-PDF unter „Buch-Einstellungen“ speichern.</p></div>
+    </div>
+    <p class="under">Entwürfe bleiben im verwendeten Browserprofil. Start auf einem echten Windows-PC noch nicht bestätigt; bei einer Warnung den Schutz eingeschaltet lassen.</p>
   </section>
 
   <section id="fragen" class="faq">

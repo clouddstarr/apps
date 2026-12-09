@@ -110,6 +110,10 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 }
 .steps.miro-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:640px){.steps.miro-steps{grid-template-columns:1fr;gap:18px}}
+.faqGroups{display:grid;min-width:0;gap:26px}
+.faqGroup h3{margin:0;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:1.04rem}
+.faqGroup details{padding:14px 0}
+.faqGroup p{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -159,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
       <span class="no">02</span>
       <span class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7L17 7.5h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.8" r="3.3"/></svg></span>
       <div><h3>Miro</h3><p>Eigene Fotos lokal sortieren, bearbeiten und daraus Fotobücher oder kurze Erinnerungsfilme erstellen.</p>
-        <div class="meta"><span>Windows 64 Bit</span>·<span>Testversion 0.14.0</span>·<span>ZIP, 5,5 MB</span></div>
+        <div class="meta"><span>Windows 64 Bit</span>·<span>Testversion 0.15.0</span>·<span>ZIP, 5,5 MB</span></div>
       </div>
       <span class="go">Ansehen <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
     </a>
@@ -223,8 +227,8 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
           <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Druck vorbereiten</b> · Für zwei unterstützte Saal-Digital-Formate gibt es ein separates Paket mit Umschlag und Innenteil. Vor der Bestellung die Shop-Vorschau prüfen.</span></li>
           <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Erinnerungsfilm erstellen</b> · Ausgewählte Fotos mit Musik als kurzen Film in Hoch- oder Querformat zusammenstellen.</span></li>
         </ul>
-        <a class="btn" href="https://miro-windows-download.woollybee37.chatgpt.site/Miro-Windows-x64.zip" download="Miro-Windows-x64.zip"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Für Windows herunterladen <small>ZIP · 5,5 MB</small></a>
-        <p class="under">Windows 64 Bit (Intel/AMD) · Portable Testversion 0.14.0 · Noch nicht digital signiert.</p>
+        <a class="btn" href="https://miro-windows-download.woollybee37.chatgpt.site/Miro-Windows-x64.zip" download="Miro-Windows-x64.zip"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Für Windows herunterladen <small>ZIP · 4,9 MB</small></a>
+        <p class="under">Windows 64 Bit (Intel/AMD) · Portable Testversion 0.15.0 · Noch nicht digital signiert.</p>
       </div>
       <figure class="frame">
         <svg viewBox="0 0 640 480" width="640" height="480" aria-hidden="true" style="display:block;width:100%;height:auto">
@@ -267,14 +271,26 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
     <p class="under">Entwürfe bleiben im verwendeten Browserprofil. Start auf einem echten Windows-PC noch nicht bestätigt; bei einer Warnung den Schutz eingeschaltet lassen.</p>
   </section>
 
-  <section id="fragen" class="faq">
-    <h2>Häufige Fragen</h2>
-    <div>
-      <details><summary>Kostet das etwas?</summary><p>Nein. Keine Werbung, kein Abo, keine Anmeldung.</p></details>
-      <details><summary>Warum warnt Windows beim Start?</summary><p>Windows warnt bei Programmen ohne kostenpflichtige Signatur, die noch selten heruntergeladen wurden. Lade die Datei nur von dieser Seite.</p></details>
-      <details><summary>Wo liegen meine Daten?</summary><p>Unter <code>%APPDATA%\Postfach-Putzer</code>. Diesen Ordner löschen heißt: Die App vergisst alles. Deine Mails bleiben unberührt.</p></details>
-      <details><summary>Wie bekomme ich eine neue Version?</summary><p>Neue Datei herunterladen und die alte ersetzen. Profile und Konten bleiben erhalten.</p></details>
-      <details><summary>Bei Outlook steht „nicht verifiziert“?</summary><p>Das zeigt Microsoft bei allen privaten Apps. Du meldest dich direkt bei Microsoft an – die App sieht dein Passwort nie.</p></details>
+  <section id="fragen" class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Häufige Fragen</h2>
+    <div class="faqGroups">
+      <section class="faqGroup" aria-labelledby="faq-all">
+        <h3 id="faq-all">Allgemein</h3>
+        <details><summary>Kosten die Apps etwas?</summary><p>Die Downloads hier sind kostenlos. Ein Abo für die Apps ist nicht nötig.</p></details>
+        <details><summary>Was mache ich bei einer Windows-Warnung?</summary><p>Prüfe, ob die Datei direkt aus der App-Werkstatt stammt. Miro ist derzeit noch nicht digital signiert. Lass die Schutzfunktionen eingeschaltet und starte die Datei im Zweifel nicht.</p></details>
+        <details><summary>Wo finde ich Updates?</summary><p>Lade die neue Version im Bereich der jeweiligen App herunter. Beende die alte Version, bevor du die Programmdatei ersetzt.</p></details>
+      </section>
+      <section class="faqGroup" aria-labelledby="faq-miro">
+        <h3 id="faq-miro">Miro · Fotos und Fotobücher</h3>
+        <details><summary>Wie teste ich Miro mit meinen eigenen Fotos?</summary><p>Entpacke die ZIP, starte <code>Miro.exe</code> und wähle in Edge oder Chrome <strong>Fotos → Fotoordner verbinden</strong>. Für den ersten Test reicht ein kleiner Ordner mit lokal gespeicherten Fotos.</p></details>
+        <details><summary>Wo bleiben meine Fotos und Fotobücher?</summary><p>Originale aus verbundenen Ordnern bleiben unverändert an ihrem Speicherort. Miro lädt sie nicht hoch. Vorschauen und Entwürfe der lokalen App bleiben im verwendeten Browserprofil. Benutze nach einem Update dieselbe lokale Adresse und dasselbe Browserprofil. Gelöschte Browserdaten können lokale Entwürfe entfernen.</p></details>
+        <details><summary>Brauche ich ein Konto?</summary><p>Nein. Der Windows-Download öffnet Miro lokal im Browser. Dafür brauchst du weder ChatGPT noch ein anderes Konto.</p></details>
+      </section>
+      <section class="faqGroup" aria-labelledby="faq-postfach">
+        <h3 id="faq-postfach">Postfach-Putzer · E-Mails</h3>
+        <details><summary>Wo speichert der Postfach-Putzer seine Profile?</summary><p>Seine lokalen Daten liegen unter <code>%APPDATA%\Postfach-Putzer</code>. Lass den Ordner beim Update unangetastet, wenn du deine Profile behalten willst.</p></details>
+        <details><summary>Was bedeutet „nicht verifiziert“ bei Outlook?</summary><p>Das ist ein Hinweis bei der Anmeldung des Postfach-Putzers mit Outlook. Er betrifft Miro nicht. Prüfe, dass du dich tatsächlich auf einer Microsoft-Anmeldeseite befindest, und brich im Zweifel ab.</p></details>
+      </section>
     </div>
   </section>
 </main>

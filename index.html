@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>App-Werkstatt – Entwurf A</title>
+<title>App-Werkstatt · Porto und Miro</title>
 <style>
 /* Entwurf A „Werkstatt“: hell, warm, wie ein kleiner Katalog.
    Farben: Papier (Hintergrund), Tinte (Text), Waldgrün (einzige Aktionsfarbe), Sand (Flächen). */
@@ -114,6 +114,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 .faqGroup h3{margin:0;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:1.04rem}
 .faqGroup details{padding:14px 0}
 .faqGroup p{overflow-wrap:anywhere}
+@media(max-width:520px){.hero,.dgrid,.faq,.steps{grid-template-columns:minmax(0,1fr)}.label,footer .wrap,.btn,.facts{flex-wrap:wrap;gap:10px}.btn{max-width:100%;padding:14px 16px}.row{grid-template-columns:46px minmax(0,1fr);gap:12px}.wrap{overflow-wrap:anywhere}.meta{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -131,7 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 
 <header><div class="wrap bar">
   <a class="mark" href="#"><b>App</b>-Werkstatt</a>
-  <nav><a href="#apps">Apps</a><a href="#porto">Porto</a><a href="#fragen">Fragen</a><a href="https://forms.gle/oRA34kGDm3YuqmmPA" target="_blank" rel="noopener">Vorschlag</a></nav>
+  <nav><a href="#apps">Apps</a><a href="#porto">Porto</a><a href="#miro">Miro</a><a href="#fragen">Fragen</a><a href="https://forms.gle/oRA34kGDm3YuqmmPA" target="_blank" rel="noopener">Vorschlag</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -141,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
       <h1>Kleine Programme, die den Alltag <em>leichter</em> machen.</h1>
     </div>
     <div>
-      <p>Jede App hier löst ein echtes Problem aus unserem Alltag. Sie läuft auf deinem eigenen Rechner – deine Daten bleiben bei dir.</p>
+      <p>Hier findest du Porto und Miro für Windows. Beide öffnen sich nach dem Start in deinem Browser und laufen auf deinem PC.</p>
       <div class="facts">
         <span><svg class="i"><use href="#free"/></svg>Kostenlos</span>
         <span><svg class="i"><use href="#home"/></svg>Läuft lokal</span>
@@ -151,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
   </section>
 
   <section id="apps">
-    <div class="label"><h2>Im Regal</h2><small>2 Apps · weitere in Arbeit</small></div>
+    <div class="label"><h2>Im Regal</h2><small>2 Windows-Apps · Stand 17.12.2026</small></div>
     <a class="row" href="#porto">
       <span class="no">01</span>
       <span class="ico"><svg class="i"><use href="#mail"/></svg></span>
@@ -170,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
     <div class="row later">
       <span class="no">03</span>
       <span class="ico"><svg class="i"><use href="#plus"/></svg></span>
-      <div><h3>Die nächste App</h3><p>Ist in der Werkstatt. <a href="https://forms.gle/oRA34kGDm3YuqmmPA" target="_blank" rel="noopener">Ideen und Wünsche</a> sind willkommen.</p></div>
+      <div><h3>Im Test · direkt im Browser</h3><p>Für Porto testen wir das Sortieren mit Beispielmails. Bei Miro geht es um geteilte Fotoalben und private Fotobuchentwürfe. Beide Webversionen sind noch im geschlossenen Test. <a href="https://forms.gle/oRA34kGDm3YuqmmPA" target="_blank" rel="noopener">Ideen und Wünsche</a> sind willkommen.</p></div>
       <span></span>
     </div>
   </section>
@@ -178,18 +179,18 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
   <span id="porto" aria-hidden="true"></span>
   <section id="postfach-putzer" class="detail">
     <div class="kicker">01 · Porto</div>
-    <h2 class="big">Tausende Mails? In einer Stunde ist der Posteingang wieder überschaubar.</h2>
+    <h2 class="big">Ein volles Postfach, nach Absendern sortiert.</h2>
     <div class="dgrid">
       <div>
-        <p class="intro">Porto, früher Postfach-Putzer, liest deine Postfächer und sortiert alles in Gruppen – Newsletter, Werbung, Rechnungen, Versand, soziale Netzwerke, Spam-Verdacht. Pro Absender entscheidest du: löschen, abmelden, ablegen oder behalten.</p>
+        <p class="intro">Porto, früher Postfach-Putzer, liest deine Postfächer und sortiert alles in Gruppen – Newsletter, Werbung, Rechnungen, Versand, soziale Netzwerke, Spam-Verdacht. Du entscheidest für jeden Absender, welche Mails du behältst, ablegst oder löschst.</p>
         <ul class="feat">
           <li><svg class="i"><use href="#check"/></svg><span><b>Übersicht in Kacheln</b> – auf einen Blick, wo es sich lohnt</span></li>
           <li><svg class="i"><use href="#check"/></svg><span><b>Schnell-Sortierer</b> – Absender für Absender, auch per Tastatur</span></li>
           <li><svg class="i"><use href="#check"/></svg><span><b>Abmelden mit einem Klick</b> bei Newslettern, die es anbieten</span></li>
-          <li><svg class="i"><use href="#check"/></svg><span><b>Nichts geht verloren</b> – Papierkorb statt endgültig, jederzeit rückgängig</span></li>
+          <li><svg class="i"><use href="#check"/></svg><span><b>Papierkorb</b> – wie lange sich gelöschte Mails wiederherstellen lassen, hängt vom Anbieter ab</span></li>
           <li><svg class="i"><use href="#check"/></svg><span><b>Mehrere Personen</b> an einem PC, jede mit eigenen Postfächern</span></li>
         </ul>
-        <a class="btn" href="https://github.com/clouddstarr/apps/releases/latest/download/Postfach-Putzer.exe"><svg class="i"><use href="#down"/></svg>Herunterladen <small>Windows · 110 MB</small></a>
+        <a class="btn" href="https://github.com/clouddstarr/apps/releases/download/v1.1.2/Postfach-Putzer.exe"><svg class="i"><use href="#down"/></svg>Herunterladen <small>Windows · 109 MB</small></a>
         <p class="under">Version 1.1.2 · <a href="https://github.com/clouddstarr/apps/releases">Alle Versionen</a></p>
       </div>
       <figure class="frame">
@@ -199,17 +200,17 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
       </figure>
     </div>
 
-    <div class="label" style="margin-top:110px"><h2>In fünf Minuten startklar</h2><small>Windows 10 &amp; 11</small></div>
+    <div class="label" style="margin-top:110px"><h2>Erste Schritte mit Porto</h2><small>Windows 10 &amp; 11</small></div>
     <div class="steps">
       <div><span class="n">1</span><h4>Herunterladen</h4><p>Datei am besten in einen eigenen Ordner legen, z.&nbsp;B. <code>Dokumente</code>.</p></div>
-      <div><span class="n">2</span><h4>Starten</h4><p>Warnt Windows: „Weitere Informationen“ → „Trotzdem ausführen“. Das ist bei kleinen Apps normal.</p></div>
+      <div><span class="n">2</span><h4>Starten</h4><p>Öffne Postfach-Putzer.exe. Bei einer Warnung lass den Windows-Schutz eingeschaltet und prüfe die Datei vor dem Start.</p></div>
       <div><span class="n">3</span><h4>Profil anlegen</h4><p>Der Browser öffnet sich. Namen eingeben, Farbe wählen.</p></div>
-      <div><span class="n">4</span><h4>Postfach verbinden</h4><p>Die App erklärt je Anbieter Schritt für Schritt, was vorher nötig ist.</p></div>
+      <div><span class="n">4</span><h4>Postfach verbinden</h4><p>Wähle den Anbieter deiner Mailadresse. Ein Yahoo-Konto in der Outlook-App bleibt ein Yahoo-Postfach.</p></div>
       <div><span class="n">5</span><h4>Aufräumen</h4><p>Kachel anklicken oder den Schnell-Sortierer starten.</p></div>
     </div>
 
     <div class="trust">
-      <div><h4><svg class="i"><use href="#home"/></svg>Bleibt auf deinem PC</h4><p>Mails und Zugangsdaten gehen nur zu deinem Mail-Anbieter – zu niemandem sonst.</p></div>
+      <div><h4><svg class="i"><use href="#home"/></svg>Bleibt auf deinem PC</h4><p>Porto verarbeitet die Nachrichten auf deinem PC. Zum Abruf verbindet es sich mit deinem Mailanbieter.</p></div>
       <div><h4><svg class="i"><use href="#lock"/></svg>Verschlüsselt gespeichert</h4><p>Passwörter liegen mit Windows-Verschlüsselung unter deinem Benutzerkonto.</p></div>
       <div><h4><svg class="i"><use href="#undo"/></svg>Alles umkehrbar</h4><p>„Löschen“ heißt Papierkorb, „Ablegen“ heißt Ordner „Aufgeräumt“. Nichts ist endgültig.</p></div>
     </div>
@@ -269,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
       <div><span class="n">2</span><h4>Fotoordner verbinden</h4><p>In Edge oder Chrome unter „Fotos“ einen lokalen Ordner auswählen. Miro liest ihn nur. Nichts wird hochgeladen oder geändert.</p></div>
       <div><span class="n">3</span><h4>Fotobuch entwerfen</h4><p>Lieblingsbilder wählen, ein Buch entwerfen lassen und das Vorschau-PDF unter „Buch-Einstellungen“ speichern.</p></div>
     </div>
-    <p class="under">Entwürfe bleiben im verwendeten Browserprofil. Start auf einem echten Windows-PC noch nicht bestätigt; bei einer Warnung den Schutz eingeschaltet lassen.</p>
+    <p class="under">In dieser Windows-Testversion bleiben Entwürfe im verwendeten Browserprofil. Die gemeinsame Familienablage ist nur im privaten Webtest verfügbar. Der Start auf einem Windows-PC ist noch ungeprüft.</p>
   </section>
 
   <section id="fragen" class="faq" aria-labelledby="faq-title">
@@ -289,6 +290,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
       </section>
       <section class="faqGroup" aria-labelledby="faq-postfach">
         <h3 id="faq-postfach">Porto · E-Mails</h3>
+        <details><summary>Warum fehlen meine Yahoo-Mails nach der Outlook-Anmeldung?</summary><p>Die Microsoft-Anmeldung öffnet dein Microsoft-Postfach. Sie gibt Porto keinen Zugriff auf die anderen Konten deiner Outlook-App. Der öffentliche Windows-Download 1.1.2 unterstützt Yahoo noch nicht. Die automatische Anbietererkennung und die direkte Yahoo-Anbindung für Windows werden separat getestet.</p></details>
         <details><summary>Wo speichert Porto seine Profile?</summary><p>Seine lokalen Daten liegen unter <code>%APPDATA%\Postfach-Putzer</code>. Lass den Ordner beim Update unangetastet, wenn du deine Profile behalten willst.</p></details>
         <details><summary>Was bedeutet „nicht verifiziert“ bei Outlook?</summary><p>Das ist ein Hinweis bei der Anmeldung von Porto mit Outlook. Er betrifft Miro nicht. Prüfe, dass du dich tatsächlich auf einer Microsoft-Anmeldeseite befindest, und brich im Zweifel ab.</p></details>
       </section>

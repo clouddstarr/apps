@@ -1,0 +1,195 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src blob:; form-action 'none'; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'"><meta name="color-scheme" content="light"><link rel="icon" href="logo.svg"><title>Miro · Fotos & Erinnerungen</title><meta name="application-name" content="Miro"><meta name="description" content="Miro: Dein privates Studio für Fotos, Fotobücher und Erinnerungsfilme."><link rel="stylesheet" href="style.css"><script defer src="demo-images.js"></script><script defer src="photo-enhance.js"></script><script defer src="core.js"></script><script defer src="world.js"></script><script defer src="video-tools.js"></script><script defer src="photo-tools.js"></script><script defer src="book-backup.js"></script><script defer src="book-tools.js"></script><script defer src="catalog.js"></script><script defer src="book-design.js"></script><script defer src="book-design-ui.js"></script><script defer src="motifs.js"></script><script defer src="book-assistant.js"></script><script defer src="book-print.js"></script><script defer src="vault-crypto.js"></script><script defer src="vault-ui.js"></script><link rel="stylesheet" href="gallery.css"><script defer src="gallery.js"></script><link rel="stylesheet" href="family.css"><script defer src="sample.js"></script><script defer src="family.js"></script><script defer src="app.js"></script></head><body>
+<header class="shell"><a class="brand" href="./" aria-label="Miro, Start"><img class="miroBadge" src="logo.svg" width="38" height="38" alt=""><span class="brandText"><span class="brandFamily">App-Werkstatt</span><span class="brandName">Miro</span></span></a><div class="miroHeaderTools"><button id="vaultOpen" type="button" class="quiet" aria-haspopup="dialog">Foto-Tresor</button><span class="privacy"><span></span> Nur auf diesem Gerät</span></div></header>
+<main class="shell">
+<p id="demoNote" class="demoNote" hidden><strong>Testmodus</strong> <span>Nur Beispielfotos. Dein Fotoarchiv und deine normalen Entwürfe bleiben getrennt.</span></p>
+<div class="tabs" role="navigation" aria-label="Arbeitsbereiche"><button id="libraryTab" aria-current="page">Fotoablage</button><button id="bookTab">Fotobuch <b id="pickCount" hidden>0</b></button><button id="memoryTab">Erinnerungsfilm</button></div>
+<div class="workMeter" id="workMeter" hidden>
+  <div class="workMeterHead"><div><strong id="workTitle"></strong><p id="workInfo"></p></div><div class="workActions"><button id="pauseScan" class="quiet" type="button" hidden>Anhalten</button><button id="workDismiss" class="quiet" type="button" hidden aria-label="Fortschrittsanzeige schließen">Schließen</button></div></div>
+  <progress id="workBar" max="1" aria-labelledby="workTitle"></progress>
+  <p id="workLive" class="visuallyHidden" role="status"></p>
+</div>
+<section id="library" aria-labelledby="galleryTitle">
+  <div id="galleryWelcome" class="galleryWelcome" hidden>
+    <div><p class="eyebrow">DEIN FOTOARCHIV</p><h1>Deine Fotos. <em>Deine Geschichten.</em></h1><p>Verbinde dein Fotoarchiv zum Durchsuchen und Bearbeiten. Oder wähle bis zu 2.000 Bilder für ein Fotobuch. Die Originale bleiben unverändert.</p></div>
+    <img src="assets/see.jpg" alt="" aria-hidden="true">
+  </div>
+  <section id="reel" hidden aria-label="Erinnerungen">
+    <div id="landscape"></div>
+    <div class="storyText"><strong>Erinnerungen</strong><h2 id="reelTitle"></h2><p id="reelInfo"></p>
+      <button id="watch">Ansehen</button></div>
+    <div class="reelNav"><button id="earlier" aria-label="Vorige Erinnerung"></button><span id="dots"></span><button id="later" aria-label="Nächste Erinnerung"></button></div>
+  </section>
+  <div class="galleryHead">
+    <div id="galleryIntroLabel"><h2 id="galleryTitle">Fotos</h2><p id="count" class="muted"></p></div>
+    <button class="primary" id="bestFilesButton" disabled hidden>Fotobuch aus Dateien</button>
+    <input type="file" id="bestFiles" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.heif" multiple hidden>
+    <button id="startFolder" class="primary" hidden>Fotoablage verbinden</button>
+    <details id="sources" class="archiveSource">
+      <summary>Fotoquellen</summary>
+      <div class="sourceTools"><button class="primary" id="folder">Fotoordner verbinden</button><button class="quiet" id="import">Fotos und Videos importieren</button><button class="quiet" id="rescan" hidden>Ordner aktualisieren</button>
+        <details class="importhelp"><summary>Fotos vom iPhone oder aus iCloud?</summary><p>Importiere sie zuerst mit Windows-Fotos oder lade sie mit iCloud für Windows lokal herunter. Verbinde danach den Ordner. HEIC hängt vom Browser ab; JPEG ist die Alternative.</p></details>
+      </div>
+    </details>
+    <button class="quiet" id="demo" hidden>Mit Beispielfotos testen</button>
+    <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.heif,.mp4,.m4v,.mov,.webm" multiple hidden>
+    <input id="folderFiles" type="file" webkitdirectory multiple hidden>
+  </div>
+  <section id="bestStart" hidden>
+    <div><h3>Deine schönsten Momente</h3><p id="bestIntro"></p></div>
+    <button class="primary" id="bestOpen">Fotobuch vorschlagen</button>
+  </section>
+  <dialog id="bestDialog" aria-labelledby="bestTitle">
+    <div class="bestTop"><h2 id="bestTitle">Deine Fotoauswahl</h2><button id="bestClose" aria-label="Schließen">×</button></div>
+    <div class="bestBody">
+      <div class="bestTools">
+        <label>Fotoquelle<select id="bestSource"><option value="results">Aktuelle Treffer</option><option value="all">Alle sichtbaren Fotos</option></select></label>
+        <label>Umfang<select id="bestLimit"><option value="12">Bis 12 Fotos</option><option value="24" selected>Bis 24 Fotos</option><option value="48">Bis 48 Fotos</option></select></label>
+        <label>Stil<select id="bestStyle"><option value="auto">Automatisch</option><option value="family">Familienalbum</option><option value="journey">Reisetagebuch</option><option value="gallery">Galerie</option></select></label>
+      </div>
+      <p class="bestNote">Nach Zeit und Ort sortiert. Miro bevorzugt klare, gut belichtete Bilder und wählt aus ähnlichen Serien eines aus. Die Fotos bleiben auf deinem Gerät.</p>
+      <div class="motifBox">
+        <div><strong>Menschen &amp; Motive</strong><p id="bestAnalysis" role="status"></p></div>
+        <button id="bestAnalyze" type="button">Motive erkennen</button>
+      </div>
+      <p id="bestSummary"></p>
+      <div class="bestTabs"><button id="bestPicks"></button><button id="bestMore"></button></div>
+      <p id="bestHint" role="status"></p>
+      <div id="bestGrid"></div>
+      <div id="bestPaging"><button id="bestPrev">Zurück</button><span id="bestPage"></span><button id="bestNext">Weiter</button></div>
+    </div>
+    <div class="bestFoot"><span id="bestCount"></span><button class="primary" id="bestCreate">Buch erstellen</button></div>
+  </dialog>
+  <div id="browseTools" class="browseTools" hidden>
+    <div class="browserToolbar">
+      <nav id="switcher" aria-label="Fotoansicht"><button id="line">Zeitleiste</button><button id="albums">Alben</button><button id="hearts">Favoriten</button></nav>
+      <div class="photoSearch"><label for="query" class="visuallyHidden">Fotos suchen</label><input id="query" type="search" placeholder="Suchen …" autocomplete="off"></div>
+      <div class="browserButtons"><button id="filterToggle" class="quiet" aria-expanded="false" aria-controls="filterPanel">Filter</button><button id="mapToggle" class="quiet" aria-expanded="false" aria-controls="mapPanel">Karte anzeigen</button><button id="selectMode" class="quiet" aria-pressed="false">Auswählen</button></div>
+    </div>
+    <section class="motifBox" id="motifBar" hidden aria-label="Lokale Motiverkennung">
+      <div><strong>Nach Motiv suchen</strong><p id="motifState"></p></div>
+      <select id="motifFilter" aria-label="Motiv filtern"><option value="">Alle Motive</option></select>
+      <button id="motifScan" type="button">Motive erkennen</button>
+      <details><summary>Wie funktioniert das?</summary>
+       <p>Suche zum Beispiel nach „Berge“, „Hund“ oder „Lächeln“. Hinweise und Vorschaubilder bleiben im Browserprofil. Ausgeblendete Fotos und der Papierkorb werden bei der Analyse übersprungen.</p>
+       <button id="motifClear" type="button" hidden>Alle Motivhinweise entfernen</button>
+      </details>
+    </section>
+    <div id="filterPanel" class="filterPanel" hidden>
+      <div class="filters"><label id="folderLabel" hidden>Fotoordner<select id="folderFilter"><option value="">Alle Ordner</option></select></label><label>Ansicht<select id="filter"><option value="all">Fotos &amp; Videos</option><option value="photos">Nur Fotos</option><option value="videos">Nur Videos</option><option value="pick">Buchauswahl</option></select></label><label>Sortierung<select id="sort"><option value="new">Neueste zuerst</option><option value="old">Älteste zuerst</option><option value="name">Dateiname A–Z</option></select></label><label>Bildformat<select id="orientation"><option value="all">Alle Formate</option><option value="landscape">Querformat</option><option value="portrait">Hochformat</option><option value="square">Quadratisch</option></select></label><label>Jahr<select id="year"><option value="all">Alle Jahre</option></select></label></div>
+      <label class="designCheck"><input id="skipScreens" type="checkbox"> Screenshots in der Galerie ausblenden</label>
+      <div class="filterActions"><button id="checkArchive" class="quiet" type="button">Bildqualität im Bestand prüfen</button></div>
+      <div id="topics" class="topicStrip" aria-label="Themen"></div>
+      <div class="filterActions"><button id="clearFilters" class="quiet">Filter zurücksetzen</button><button id="story" class="quiet">Buch &amp; Film aus Treffern vorbereiten</button><button id="storyUndo" class="quiet" hidden>Vorige Buchauswahl wiederherstellen</button></div>
+    </div>
+    <div id="choiceTray" class="choiceTray" hidden>
+      <span id="selectionCount" role="status">Tippe auf die Fotos, die du verwenden möchtest.</span>
+      <div id="selectionTools" class="choiceTools" hidden><button id="selectionBook" class="primary">Ins Fotobuch</button><button id="selectionRemove" class="quiet" hidden>Aus dem Fotobuch entfernen</button><button id="selectionFilm" class="quiet" hidden>Film vorbereiten</button><button id="shareOpen" class="quiet">Teilen</button><button id="selectionHide" class="quiet" type="button">Ausblenden</button><button id="selectionClear" class="quiet">Auswahl leeren</button></div>
+      <div id="nextBook" class="choiceTools" hidden><button class="quiet" id="nextBookButton">Fotobuch öffnen</button></div>
+    </div>
+  </div>
+  <section id="mapPanel" class="mapPanel" hidden aria-labelledby="mapTitle"><h3 id="mapTitle">Auf der Karte</h3><div id="mapControls"><label>Fotos auf der Karte<select id="mapScope"><option value="results">Aktuelle Treffer</option><option value="picked">Buchauswahl</option></select></label><label>Ausschnitt<select id="mapZoom"><option value="local">An Fotos anpassen</option><option value="world">Weltkarte</option></select></label></div><div id="mapBody"></div></section>
+  <div id="period" hidden><button id="backAlbums">Alle Alben</button><div><button id="byMonth">Monate</button><button id="byYear">Jahre</button></div></div>
+  <dialog id="viewer" aria-label="Fotoansicht">
+    <div class="vTop"><button id="doneView" aria-label="Schließen"></button><span id="position"></span><button id="playView"></button></div>
+    <div id="stage"></div>
+    <button id="prevView" aria-label="Zurück"></button><button id="nextView" aria-label="Weiter"></button>
+    <div class="vFoot"><div id="caption" aria-live="polite"></div><div class="vActions"><button id="likeView"></button><button id="changeView">Bearbeiten</button><button id="bookView"></button></div></div>
+  </dialog>
+  <div id="grid"></div><nav id="galleryPages" aria-label="Galerieseiten" hidden>
+    <button id="previousPhotos" class="quiet">Zurück</button>
+    <label>Seite <input type="number" inputmode="numeric" min="1" id="pageNumber"></label>
+    <span id="pageTotal"></span><button id="jumpPage" class="quiet">Los</button>
+    <button id="morePhotos" class="quiet">Weiter</button>
+  </nav>
+</section>
+<section id="book" hidden aria-labelledby="bookTitle">
+<header class="sectionHead"><div><p class="eyebrow" id="bookEyebrow">DEIN FOTOBUCH</p><h2 id="bookTitle">Fotobuch</h2><p class="muted" id="bookCount"></p></div></header>
+<nav aria-label="Fotobuch-Schritte" class="bookFlow"><ol>
+<li><button id="bookStep1" type="button" aria-current="step" aria-controls="bookDraftStep"><span aria-hidden="true">1</span> Entwurf</button></li>
+<li><button id="bookStep2" type="button" aria-controls="bookDesignStep" disabled><span aria-hidden="true">2</span> Gestalten</button></li>
+<li><button id="bookStep3" type="button" aria-controls="bookExportStep" disabled><span aria-hidden="true">3</span> Export</button></li>
+</ol></nav>
+<section id="bookDraftStep" class="flowPanel" aria-labelledby="bookDraftTitle">
+<h3 id="bookDraftTitle" tabindex="-1">Wie möchtest du starten?</h3>
+<p>Wähle deine Fotos selbst oder lass Miro Cover und Kapitel vorschlagen.</p>
+<div id="bookAssist" class="flowSetup">
+<div class="booktools flowFields"><label>Fotoquelle<select id="autoSource"><option value="auto">Buchauswahl, sonst aktuelle Fototreffer</option><option value="results">Aktuelle Fototreffer</option><option value="archive">Alle sichtbaren Fotos</option></select></label><label>Umfang<select id="autoLimit"><option value="12">Kompakt · bis 12 Fotos</option><option value="24" selected>Ausgewogen · bis 24 Fotos</option><option value="48">Ausführlich · bis 48 Fotos</option></select></label><label>Gestaltung<select id="autoStyle"><option value="auto">Automatisch passend</option><option value="gallery">Ruhige Galerie</option><option value="journey">Reisetagebuch</option><option value="family">Warmes Familienalbum</option></select></label></div>
+<div class="flowActions"><button id="autoBook" class="quiet" type="button">Automatischen Entwurf erstellen</button><button id="bookPickPhotos" class="quiet" type="button">Fotos selbst auswählen</button></div>
+<p id="autoStatus" class="help" role="status"></p>
+</div>
+<div id="bookVersions" class="bookVersions" hidden><label>Geöffneter Entwurf<select id="bookVersion"></select></label></div>
+<div class="flowActions flowFoot"><button id="backupOpenStart" class="flowLink" type="button">Sicherung öffnen</button><button id="bookNextDesign" class="primary" type="button" disabled>Weiter zum Gestalten</button></div>
+</section>
+<section id="bookDesignStep" class="flowPanel" aria-labelledby="bookDesignTitle" hidden>
+<h3 id="bookDesignTitle" tabindex="-1">Dein Buch gestalten</h3>
+<p>Wähle eine Seite, um Layout, Bilder oder Text zu ändern.</p>
+<div id="bookSettings" class="booktools flowFields"><label>Buchtitel<input id="title" maxlength="70" placeholder="Unsere schönsten Momente"></label><label>Format<select id="format"><option value="21x21">21 × 21 cm · quadratisch</option><option value="19x19">19 × 19 cm · quadratisch</option><option value="28x28">28 × 28 cm · quadratisch</option><option value="21x28">21 × 28 cm · hoch</option><option value="28x21">28 × 21 cm · quer</option></select></label><label id="manualLayout">Automatischer Aufbau<select id="layout"><option value="mix">Abwechslungsreich</option><option value="one">Ein Bild pro Seite</option><option value="two">Zwei Bilder pro Seite</option></select></label></div>
+<div class="flowActions flowFoot"><button id="bookOrderOpen" class="flowLink" type="button" aria-haspopup="dialog">Fotos umsortieren</button><button id="bookNextExport" class="primary" type="button">Weiter zum Export</button></div>
+<aside id="autoReport" class="autoReport" hidden aria-label="Erklärung zum automatischen Entwurf"></aside>
+<aside id="pageEdit" hidden class="pageEdit" aria-labelledby="pageEditTitle"><div class="pageEditHead"><h3 id="pageEditTitle">Seite bearbeiten</h3><button class="quiet" id="closePage">Fertig</button></div><div id="pageTools"></div></aside>
+<div id="pages" class="pages"></div>
+
+</section>
+<section id="bookExportStep" class="flowPanel" aria-labelledby="bookExportTitle" hidden>
+<h3 id="bookExportTitle" tabindex="-1">Dein Buch mitnehmen</h3>
+<p>Prüfe dein Buch als PDF, sichere den bearbeitbaren Entwurf oder bereite es für den Druck vor.</p>
+<div class="flowChoices">
+<div><div><h4>Vorschau</h4><p>Eine PDF zum Durchblättern und Teilen.</p></div><button id="export" class="quiet" type="button">Vorschau-PDF herunterladen</button></div>
+<div><div><h4>Projektsicherung</h4><p>Später mit Layouts, Texten und Fotos weiterarbeiten.</p></div><button id="backupOpen" class="quiet" type="button" aria-haspopup="dialog">Sicherung verwalten</button></div>
+<div><div><h4>Druckpaket</h4><p>Separate PDFs für Umschlag und Innenseiten.</p></div><button id="openPrint" class="primary" type="button" aria-haspopup="dialog">Für den Druck vorbereiten</button></div>
+</div>
+<button id="bookBackDesign" class="flowLink" type="button">Zurück zum Gestalten</button>
+</section>
+</section>
+<dialog id="manualOrder" aria-labelledby="bookOrderTitle">
+<form method="dialog" class="edithead"><h2 id="bookOrderTitle">Fotos umsortieren</h2><button>Fertig</button></form>
+<div class="flowOrder"><button id="generate" class="quiet" type="button">Nach Datum ordnen</button><div id="order" class="order"></div></div>
+</dialog>
+<section id="memory" hidden aria-labelledby="memoryTitle">
+ <div class="sectionHead"><div><h2 id="memoryTitle">Erinnerungsfilm</h2><p class="muted" id="memoryCount"></p></div><button class="primary" id="memoryCreate">Film erstellen</button></div>
+ <div id="memoryShots" class="memoryShots"></div>
+ <details id="movieSettings" class="bookSettings"><summary>Film-Einstellungen</summary><div class="booktools"><label>Medien aus<select id="memoryScope"><option value="results">Aktueller Suche</option><option value="picked">Buchauswahl</option><option value="temporary" id="memoryTemporary" hidden>Markierter Auswahl</option></select></label><label>Filmtitel<input id="memoryName" maxlength="60" placeholder="Unsere Erinnerungen"></label><label>Musik<select id="memoryMood"><option value="auto">Automatisch zum Thema</option><option value="calm">Ruhig</option><option value="bright">Lebhaft</option><option value="silent">Ohne Musik</option></select></label><label>Seitenverhältnis<select id="aspect"><option value="landscape">16:9 · Querformat</option><option value="portrait">9:16 · Hochformat</option></select></label></div></details>
+ <p id="clipHelp" class="help" hidden>Videos werden als bis zu vier Sekunden lange Ausschnitte genutzt. Im Export hört man die gewählte Musik, nicht den Originalton.</p><div id="memoryPlayer"></div>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<footer><span>Miro · Webdemo</span><span>Originale bleiben unverändert. Kein Upload.</span></footer>
+</main>
+<dialog id="backupDialog" class="backupDialog" aria-labelledby="backupTitle">
+ <form method="dialog" class="edithead"><h2 id="backupTitle">Projektsicherung</h2><button id="backupClose" aria-label="Projektsicherung schließen">Schließen</button></form>
+ <p class="help">Sichert das geöffnete Fotobuch mit Layout, Texten, Bearbeitungen und Kopien der verwendeten Fotos. Die Datei enthält private Bilder und Metadaten: lokal aufbewahren. Nicht enthalten sind andere Entwürfe und Videos.</p>
+ <div class="backupActions"><button id="backupSave" class="primary" type="button">Geöffnetes Buch sichern</button><button id="backupRestore" type="button">Sicherung als Kopie öffnen</button></div>
+ <input id="backupFile" type="file" accept=".miro,application/octet-stream" hidden>
+ <p class="help">Bis zu 120 Fotos und 100 MB pro Sicherung. Zum Öffnen brauchst du die ursprünglichen Ordner nicht. Bestehende Entwürfe bleiben erhalten.</p><progress id="backupProgress" max="1" value="0" aria-label="Fortschritt der Projektsicherung" hidden></progress>
+ <p id="backupStatus" class="help" role="status"></p>
+</dialog><dialog id="clipDialog" aria-labelledby="clipName"><form method="dialog" class="edithead"><div><p class="eyebrow">VIDEO</p><h2 id="clipName"></h2></div><button aria-label="Video schließen">Schließen</button></form>
+<div id="clipPreview"></div><div id="clipEdit" hidden><label>Start des Filmausschnitts <output id="clipTime"></output><input id="clipStart" type="range" min="0" max="0" step="0.05"></label><p class="help">Bis zu vier Sekunden ab hier. Nur der Erinnerungsfilm nutzt den Ausschnitt, das Original bleibt unverändert.</p><button id="clipUse" class="primary" type="button">Für Erinnerungsfilm markieren</button></div></dialog>
+<dialog id="editor" aria-labelledby="editTitle"><form method="dialog" class="edithead"><div><p class="eyebrow">FOTO BEARBEITEN</p><h2 id="editTitle"></h2></div><button aria-label="Bearbeitung schließen">Schließen</button></form><div class="editbody"><div id="preview"></div><div id="controls"></div></div></dialog>
+<dialog id="printDialog" aria-labelledby="printTitle">
+<form method="dialog" class="edithead"><div><p class="eyebrow">DRUCKBEREICH</p><h2 id="printTitle">Fotobuch für den Druck vorbereiten</h2></div><button id="printClose">Schließen</button></form>
+<div class="printBody"><p class="help">Unterstützt: Saal Digital Hardcover glänzend, unwattiert, Fotopapier matt, Standard-Barcode, keine Veredelung, ohne Logo. Nichts wird automatisch hochgeladen oder bestellt.</p>
+<fieldset id="printChoices" class="printChoices"><legend>Format bei Saal Digital</legend><label><input type="radio" name="printProduct" value="21x28" checked> <span>21 × 28 cm <small> · Hochformat</small></span></label><label><input type="radio" name="printProduct" value="28x28"> <span>28 × 28 cm <small> · Quadratisch</small></span></label></fieldset>
+<p id="printSummary" class="help"></p><label class="designCheck" id="printPadding"><input type="checkbox" id="printPad"><span id="printPaddingText"></span></label>
+<div id="printReview" class="printReview" hidden><figure><figcaption>Umschlag: Rückseite · Rücken · Vorderseite</figcaption><canvas id="printCoverCanvas" aria-label="Vorschau des Umschlags"></canvas></figure><figure><figcaption>Innenseiten · Doppelseiten-Vorschau</figcaption><label for="printSpread">Doppelseite anzeigen</label><select id="printSpread"></select><canvas id="printInsideCanvas" aria-label="Vorschau der Innenseiten"></canvas></figure></div>
+<p id="printWarn" class="help"></p>
+<div class="printBtns"><button id="printBuild" class="primary">Druckpaket erstellen</button><a id="printShop" class="quiet" target="_blank" rel="noopener noreferrer">Saal-Fotobuch im Shop öffnen</a></div>
+<p id="printStatus" class="help" role="status"></p><div id="printFiles" class="printBtns"></div>
+<p class="help">Bei Saal das gleiche Produkt und die gleiche Seitenzahl wählen: <strong>Gestalten → PDF-Upload</strong>. Beide PDFs hochladen und die Shop-Vorschau vor der Bestellung prüfen. <a href="https://www.saal-digital.de/service/profibereich/lade-dein-pdf-im-webshop-hoch/" target="_blank" rel="noopener noreferrer">Upload-Anleitung</a> · <a href="https://www.saal-digital.de/fotobuch/profibereich/" target="_blank" rel="noopener noreferrer">Offizielle Formatvorlagen</a>.</p></div>
+</dialog><dialog id="shareDialog" aria-labelledby="shareTitle"><form method="dialog" class="edithead"><h2 id="shareTitle">Ausgewählte Fotos teilen</h2><button>Schließen</button></form><div class="sharePanel"><p id="shareExplain"></p><ul id="shareList"></ul><div class="editactions"><button id="shareFiles" class="primary">Teilen…</button><button id="shareDownload" class="quiet">Kopien herunterladen</button><button id="shareThemes" class="quiet">Als Themenordner (ZIP)</button><button id="shareClear" class="quiet">Zurück zur Auswahl</button></div><p class="help" role="status" id="shareStatus"></p></div></dialog><dialog id="vaultDialog" aria-labelledby="vaultTitle">
+<div class="edithead"><h2 id="vaultTitle">Foto-Tresor</h2><button id="vaultClose" type="button">Schließen</button></div>
+<div class="vaultBody">
+<p>Fotos direkt in den Tresor importieren. Miro speichert hier eine verschlüsselte Kopie, getrennt von Galerie, Karte und Exporten. Originale, bereits importierte Kopien und frühere Exporte bleiben ungeschützt.</p>
+<form id="vaultLogin">
+<p id="vaultHint" class="help"></p>
+<label>Passphrase<input id="vaultPassword" type="password" maxlength="256" required></label>
+<label id="vaultRepeatLabel" hidden>Passphrase wiederholen<input id="vaultRepeat" type="password" maxlength="256" autocomplete="new-password"></label>
+<button id="vaultSubmit" class="primary" type="submit">Entsperren</button>
+</form>
+<div id="vaultInside" hidden>
+<div class="vaultActions"><button id="vaultAdd" class="primary" type="button">Fotos in den Tresor kopieren</button><button id="vaultLock" class="quiet" type="button">Sperren</button></div>
+<input id="vaultFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple hidden>
+<ul id="vaultList" aria-label="Geschützte Kopien"></ul>
+<figure id="vaultPreview" hidden><img id="vaultImage" alt="Entsperrte Vorschau"><figcaption id="vaultName"></figcaption><div class="vaultActions"><button id="vaultDownload" type="button" class="quiet">Unverschlüsselte Kopie herunterladen</button><button id="vaultDelete" type="button" class="quiet">Kopie aus Tresor löschen</button></div></figure>
+</div>
+<p id="vaultStatus" class="help" role="status"></p>
+<p class="help">Nur in diesem Browserprofil. Kein Passwort-Reset. Beim Löschen der Browserdaten gehen die Kopien verloren. Bewahre deine Originale getrennt und sicher auf.</p>
+</div></dialog></body></html>

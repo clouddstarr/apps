@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>App-Werkstatt · Porto und Miro</title>
+<link rel="icon" href="porto/porto.svg">
 <style>
 /* Entwurf A „Werkstatt“: hell, warm, wie ein kleiner Katalog.
    Farben: Papier (Hintergrund), Tinte (Text), Waldgrün (einzige Aktionsfarbe), Sand (Flächen). */
@@ -115,6 +116,13 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 .faqGroup details{padding:14px 0}
 .faqGroup p{overflow-wrap:anywhere}
 @media(max-width:520px){.hero,.dgrid,.faq,.steps{grid-template-columns:minmax(0,1fr)}.label,footer .wrap,.btn,.facts{flex-wrap:wrap;gap:10px}.btn{max-width:100%;padding:14px 16px}.row{grid-template-columns:46px minmax(0,1fr);gap:12px}.wrap{overflow-wrap:anywhere}.meta{flex-wrap:wrap}}
+
+.webstart{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.webstart .btn{font-size:15px;padding:13px 18px}
+#miro figure a{display:block;min-width:0}
+#miro figure a:focus-visible{outline:3px solid var(--green)}
+#miro figure img{transition:transform .2s}
+#miro figure a:hover img{transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -142,38 +150,36 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
       <h1>Kleine Programme, die den Alltag <em>leichter</em> machen.</h1>
     </div>
     <div>
-      <p>Hier findest du Porto und Miro für Windows. Beide öffnen sich nach dem Start in deinem Browser und laufen auf deinem PC.</p>
+      <p>Öffne Porto und Miro direkt im Browser. Teste beide Demos mit Beispielmails und Beispielfotos ohne Anmeldung. Windows gibt es als Alternative.</p>
+      <div class="webstart">
+        <a class="btn" href="porto/">Porto im Browser ↗</a>
+        <a class="btn" href="miro/">Miro im Browser ↗</a>
+      </div>
       <div class="facts">
         <span><svg class="i"><use href="#free"/></svg>Kostenlos</span>
-        <span><svg class="i"><use href="#home"/></svg>Läuft lokal</span>
+        <span><svg class="i"><use href="#home"/></svg>Ohne Installation</span>
         <span><svg class="i"><use href="#lock"/></svg>Keine Werbung</span>
       </div>
     </div>
   </section>
 
   <section id="apps">
-    <div class="label"><h2>Im Regal</h2><small>2 Windows-Apps · Stand 17.12.2026</small></div>
+    <div class="label"><h2>Im Regal</h2><small>Webdemos und Windows</small></div>
     <a class="row" href="#porto">
       <span class="no">01</span>
       <span class="ico"><svg class="i"><use href="#mail"/></svg></span>
       <div><h3>Porto</h3><p>Sortiert volle Postfächer in übersichtliche Gruppen – du entscheidest pro Absender mit einem Klick.</p>
-        <div class="meta"><span>Windows</span>·<span>Gmail, Outlook, web.de, GMX</span>·<span>Version 1.1.2</span></div></div>
+        <div class="meta"><span>Webdemo und Windows</span>·<span>Gmail, Outlook, web.de, GMX</span>·<span>Version 1.1.2</span></div></div>
       <span class="go">Ansehen <svg class="i"><use href="#arrow"/></svg></span>
     </a>
     <a class="row" href="#miro">
       <span class="no">02</span>
       <span class="ico"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7L17 7.5h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.8" r="3.3"/></svg></span>
       <div><h3>Miro</h3><p>Eigene Fotos lokal sortieren, bearbeiten und daraus Fotobücher oder kurze Erinnerungsfilme erstellen.</p>
-        <div class="meta"><span>Windows 64 Bit</span>·<span>Testversion 0.19.0</span>·<span>ZIP, 4,9 MB</span></div>
+        <div class="meta"><span>Webdemo und Windows 64 Bit</span>·<span>Testversion 0.19.0</span>·<span>ZIP, 4,9 MB</span></div>
       </div>
       <span class="go">Ansehen <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
     </a>
-    <div class="row later">
-      <span class="no">03</span>
-      <span class="ico"><svg class="i"><use href="#plus"/></svg></span>
-      <div><h3>Im Test · direkt im Browser</h3><p>Für Porto testen wir das Sortieren mit Beispielmails. Bei Miro geht es um geteilte Fotoalben und private Fotobuchentwürfe. Beide Webversionen sind noch im geschlossenen Test. <a href="https://forms.gle/oRA34kGDm3YuqmmPA" target="_blank" rel="noopener">Ideen und Wünsche</a> sind willkommen.</p></div>
-      <span></span>
-    </div>
   </section>
 
   <span id="porto" aria-hidden="true"></span>
@@ -190,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
           <li><svg class="i"><use href="#check"/></svg><span><b>Papierkorb</b> – wie lange sich gelöschte Mails wiederherstellen lassen, hängt vom Anbieter ab</span></li>
           <li><svg class="i"><use href="#check"/></svg><span><b>Mehrere Personen</b> an einem PC, jede mit eigenen Postfächern</span></li>
         </ul>
-        <a class="btn" href="https://github.com/clouddstarr/apps/releases/download/v1.1.2/Postfach-Putzer.exe"><svg class="i"><use href="#down"/></svg>Herunterladen <small>Windows · 109 MB</small></a>
+        <a class="btn" href="porto/">Porto im Browser öffnen ↗</a><p class="under">Beispielmails · Keine echte Kontoanmeldung</p><br><a href="https://github.com/clouddstarr/apps/releases/download/v1.1.2/Postfach-Putzer.exe"><svg class="i"><use href="#down"/></svg>Herunterladen <small>Windows · 109 MB</small></a>
         <p class="under">Version 1.1.2 · <a href="https://github.com/clouddstarr/apps/releases">Alle Versionen</a></p>
       </div>
       <figure class="frame">
@@ -229,48 +235,22 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
           <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Druck vorbereiten</b> · Für zwei unterstützte Saal-Digital-Formate gibt es ein separates Paket mit Umschlag und Innenteil. Vor der Bestellung die Shop-Vorschau prüfen.</span></li>
           <li><svg class="i" aria-hidden="true"><use href="#check"/></svg><span><b>Erinnerungsfilm erstellen</b> · Fotos und bis zu vier Sekunden lange Videoausschnitte mit Musik als Film in Hoch- oder Querformat zusammenstellen.</span></li>
         </ul>
-        <a class="btn" href="https://miro-windows-download.woollybee37.chatgpt.site/Miro-Windows-x64.zip" download="Miro-Windows-x64.zip"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Für Windows herunterladen <small>ZIP · 4,9 MB</small></a>
+        <a class="btn" href="miro/">Miro im Browser öffnen ↗</a><p class="under">Familienalbum mit Beispielfotos · Entwürfe bleiben in diesem Browser</p><br><a href="https://miro-windows-download.woollybee37.chatgpt.site/Miro-Windows-x64.zip" download="Miro-Windows-x64.zip"><svg class="i" aria-hidden="true"><use href="#down"/></svg>Für Windows herunterladen <small>ZIP · 4,9 MB</small></a>
         <p class="under">Windows 64 Bit (Intel/AMD) · Portable Testversion 0.19.0 · Noch nicht digital signiert.</p>
       </div>
       <figure class="frame">
-        <svg viewBox="0 0 640 480" width="640" height="480" aria-hidden="true" style="display:block;width:100%;height:auto">
-          <defs>
-            <linearGradient id="miro-preview-sky" x2="0%" y2="100%"><stop stop-color="#becbd3"/><stop offset="1" stop-color="#f0dbc1"/></linearGradient>
-            <linearGradient id="miro-preview-water" x2="0%" y2="100%"><stop stop-color="#758b81"/><stop offset="1" stop-color="#c1bba4"/></linearGradient>
-          </defs>
-          <rect x="17" y="12" width="606" height="445" rx="14" fill="#e1d8c6"/>
-          <rect x="10" y="5" width="620" height="445" rx="14" fill="#faf7ef" stroke="#d8cfbe"/>
-          <path d="M37 68h566" stroke="#d8cfbe"/>
-          <rect x="37" y="26" width="26" height="26" rx="6" fill="#1f5c47"/>
-          <path d="M42 35h5l2-3h4l2 3h4v11H42z" fill="none" stroke="#faf7ef"/><circle cx="50.5" cy="40" r="3" stroke="#faf7ef" fill="none"/>
-          <text x="74" y="46" font-family="Georgia, serif" font-size="21" fill="#1d1b18">Miro</text>
-          <text x="37" y="118" font-family="Georgia, serif" font-size="35" fill="#1d1b18">Fotobuch</text>
-          <text x="39" y="151" font-family="system-ui, sans-serif" font-size="13" fill="#4a463f">In der Vorschau: Cover und erste Seite</text>
-          <rect x="39" y="178" width="277" height="243" rx="3" fill="#e9dfcb"/>
-          <rect x="324" y="178" width="277" height="243" rx="3" fill="#fffdf8"/>
-          <rect x="60" y="197" width="235" height="151" fill="url(#miro-preview-sky)"/>
-          <circle cx="117" cy="239" r="16" fill="#f3e1b5"/>
-          <path d="M60 295l79-57 26 24 32-37 98 68v24H60z" fill="#7c8a83"/>
-          <path d="M60 306l53-29 34 8 24-9 33 11 51-20 40 22v31H60z" fill="#506c60"/>
-          <rect x="60" y="311" width="235" height="37" fill="url(#miro-preview-water)"/>
-          <path d="M91 325h123m-70 11h81" stroke="#e0dac5" stroke-opacity=".6"/>
-          <text x="177" y="384" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#243b31">Unser Sommer</text>
-          <rect x="347" y="197" width="230" height="120" fill="#c6ccbd"/>
-          <path d="M347 297l84-74 41 36 27-26 78 54v30H347z" fill="#7c907f"/>
-          <path d="M347 292l63-14 40 15 33-11 38 14 56-23v44H347z" fill="#4e6b58"/>
-          <text x="347" y="351" font-family="Georgia, serif" font-size="20" fill="#243b31">Am See</text>
-          <path d="M347 367h132m-132 10h89" stroke="#bcb4a2" stroke-width="2"/>
-        </svg>
-        <figcaption class="cap">So ist ein Buchentwurf aufgebaut: Cover, Seiten und Kapitel. Schematische Vorschau.</figcaption>
+        <a href="img/miro-album.jpg" target="_blank" rel="noopener"><img src="img/miro-album.jpg" alt="Das Familienalbum mit Beispielfotos · vergrößern"></a>
+        <div class="two"><a href="img/miro-fotobuch.jpg" target="_blank" rel="noopener"><img src="img/miro-fotobuch.jpg" alt="Fotobuch mit Kapiteln und Seiten gestalten · vergrößern"></a><a href="img/miro-teilen.jpg" target="_blank" rel="noopener"><img src="img/miro-teilen.jpg" alt="Freigaben für ein Album verwalten · vergrößern"></a></div>
+        <figcaption class="cap">Familienalbum, Fotobuch und Freigaben · Zum Vergrößern antippen</figcaption>
       </figure>
     </div>
-    <div class="label" style="margin-top:60px"><h2>Mit eigenen Fotos starten</h2><small>Kein Konto nötig</small></div>
+    <div class="label" style="margin-top:60px"><h2>Windows · Mit eigenen Fotos starten</h2><small>Kein Konto nötig</small></div>
     <div class="steps miro-steps">
       <div><span class="n">1</span><h4>Entpacken und starten</h4><p>ZIP entpacken und Miro.exe doppelklicken. Miro öffnet sich im Browser, läuft aber nur auf deinem PC.</p></div>
       <div><span class="n">2</span><h4>Fotoordner verbinden</h4><p>In Edge oder Chrome unter „Fotos“ einen lokalen Ordner auswählen. Miro liest ihn nur. Nichts wird hochgeladen oder geändert.</p></div>
       <div><span class="n">3</span><h4>Fotobuch entwerfen</h4><p>Lieblingsbilder wählen, ein Buch entwerfen lassen und das Vorschau-PDF unter „Buch-Einstellungen“ speichern.</p></div>
     </div>
-    <p class="under">In dieser Windows-Testversion bleiben Entwürfe im verwendeten Browserprofil. Die gemeinsame Familienablage ist nur im privaten Webtest verfügbar. Der Start auf einem Windows-PC ist noch ungeprüft.</p>
+    <p class="under">In dieser Windows-Testversion bleiben Entwürfe im verwendeten Browserprofil. Die Webdemo simuliert zwei Profile im selben Browser. Sie teilt keine Fotos mit anderen Geräten. Der Start auf einem Windows-PC ist noch ungeprüft.</p>
   </section>
 
   <section id="fragen" class="faq" aria-labelledby="faq-title">

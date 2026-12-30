@@ -2,7 +2,7 @@
 'use strict';
 const tag='MIROBK01', limit=100*1024*1024, perFile=65*1024*1024, maxPhotos=120, headerMax=1024*1024;
 const formats=['19x19','21x21','28x28','21x28','28x21'], kinds=['cover','single','pair','three'];
-function check(ok,text='Die Miro-Projektdatei ist unvollständig oder ungültig.'){if(!ok)throw Error(text);}
+function check(ok,text='Die Lumi-Projektdatei ist unvollständig oder ungültig.'){if(!ok)throw Error(text);}
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const safeText=(x,max)=>typeof x==='string'&&x.length<=max;
 const safeId=x=>safeText(x,2048)&&x.length>0;
@@ -47,7 +47,7 @@ function serialize(book,entries){
 async function deserialize(blob){
  check(blob.size>=14&&blob.size<=limit,'Die Projektdatei ist leer oder größer als 100 MB.');
  const h=await blob.slice(0,12).arrayBuffer(),d=new TextDecoder();
- check(d.decode(new Uint8Array(h,0,8))===tag,'Bitte eine Miro-Projektdatei (.miro) auswählen.');
+ check(d.decode(new Uint8Array(h,0,8))===tag,'Bitte eine Lumi-Projektdatei (.miro) auswählen.');
  const n=new DataView(h).getUint32(8,true);check(n>0&&n<=headerMax&&12+n<=blob.size);
  let m;try{m=JSON.parse(d.decode(await blob.slice(12,12+n).arrayBuffer()));}catch{}
  validate(m);

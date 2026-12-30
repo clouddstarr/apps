@@ -356,7 +356,7 @@ function render(){
    if(filter==='missing')flags.push('Original momentan nicht gefunden');
    if(filter==='duplicates')flags.push('Exaktes Duplikat');
    if(filter==='similar')flags.push('Ähnliches Foto');
-   if(filter==='hidden'||filter==='trash')flags.push(filter==='hidden'?'Ausgeblendet':'Im Miro-Papierkorb');
+   if(filter==='hidden'||filter==='trash')flags.push(filter==='hidden'?'Ausgeblendet':'Im Lumi-Papierkorb');
    const article=el('article',{class:'card quietCard'},shot);if(flags.length)article.append(el('p',{class:'tileFlag'},flags.join(' · ')));
    if(!selectionMode&&photoOnly(p)&&allActive(p))article.append(Gallery.heart(p));
    tiles.append(article);
@@ -556,7 +556,7 @@ async function scanRoots(items){
  if(!db){say('Ordnerscan benötigt lokalen Browserspeicher.');return;}
  scanControls(true);scanStop=false;const gen=++scanGeneration;
  let count=0,added=0,skipped=0,missing=0,interrupted=0,exampleIssue='';
- const job=beginWork('Fotoordner wird geprüft','Miro liest die Dateien und aktualisiert die Galerie.');
+ const job=beginWork('Fotoordner wird geprüft','Lumi liest die Dateien und aktualisiert die Galerie.');
  try{await word();for(const item of items){
   if(scanStop)break;
   const seen=new Set(),batch=[];let complete=true;
@@ -613,7 +613,7 @@ async function scanRoots(items){
 async function activateFolder(){
  if(demoMode)return;
  if(busy)return;
- if(typeof window.showDirectoryPicker!=='function'){say('Ordnerzugriff ist hier nicht verfügbar. Öffne Miro in Edge oder Chrome am PC oder importiere einzelne Fotos.');return;}
+ if(typeof window.showDirectoryPicker!=='function'){say('Ordnerzugriff ist hier nicht verfügbar. Öffne Lumi in Edge oder Chrome am PC oder importiere einzelne Fotos.');return;}
  try{
  const handle=await showDirectoryPicker({mode:'read',id:'bilderbuch-archiv'});let item;
  for(const v of roots.values())if(await handle.isSameEntry(v.handle)){item=v;break;}
@@ -632,10 +632,10 @@ async function updateFolders(){
 }
 async function setFlag(p,visibility){
  if(busy)return;
- if(visibility==='trash'&&!confirm('„'+p.name+'“ in den Miro-Papierkorb legen? Die Originaldatei bleibt unverändert.'))return;
+ if(visibility==='trash'&&!confirm('„'+p.name+'“ in den Lumi-Papierkorb legen? Die Originaldatei bleibt unverändert.'))return;
  const next={...p,visibility};if(db&&!await save(next))return;
  rememberPhoto(next);shareSet.delete(p.id);$('editor').close();render();
- say(visibility==='active'?'Foto wieder eingeblendet.':visibility==='hidden'?'Foto ausgeblendet. In „Ausgeblendet“ kannst du es zurückholen.':'Foto im Miro-Papierkorb. Die Originaldatei bleibt unverändert.');
+ say(visibility==='active'?'Foto wieder eingeblendet.':visibility==='hidden'?'Foto ausgeblendet. In „Ausgeblendet“ kannst du es zurückholen.':'Foto im Lumi-Papierkorb. Die Originaldatei bleibt unverändert.');
 }
 async function edit(id){
  const p=photos.get(id);if(!p)return;current=id;
@@ -708,7 +708,7 @@ async function edit(id){
    copy.disabled=true;
    try{
     const blob=await photoCopy({...p,edit:structuredClone(local)});
-    download(blob,p.name.replace(/\.[^.]+$/,'')+'-Miro.jpg');
+    download(blob,p.name.replace(/\.[^.]+$/,'')+'-Lumi.jpg');
    }catch{mode.textContent='JPEG nicht verfügbar. Ordnerzugriff prüfen.';}
    finally{copy.disabled=false;}
   }},'JPEG-Kopie speichern');
@@ -718,7 +718,7 @@ async function edit(id){
  fileBox.append(fileBody);
  if(p.visibility==='trash'||p.visibility==='hidden')manage.append(el('button',{class:'quiet',onclick:()=>setFlag(p,'active')},'Wiederherstellen'));
  if(C.visible(p,'all'))manage.append(el('button',{class:'quiet',onclick:()=>setFlag(p,'hidden')},'Ausblenden'));
- if(p.visibility!=='trash')manage.append(el('button',{class:'quiet',onclick:()=>setFlag(p,'trash')},'In Miro-Papierkorb'));
+ if(p.visibility!=='trash')manage.append(el('button',{class:'quiet',onclick:()=>setFlag(p,'trash')},'In Lumi-Papierkorb'));
  fileBody.append(el('p',{class:'help'},p.dateSource+': '+shortDate.format(p.date)+' · '+p.width+' × '+p.height+' px'),...(old.dataset.previewOnly?[el('p',{class:'help'},'Nur Vorschau sichtbar. Für das Original bitte den Ordnerzugriff erneuern.')]:[]),motifFields,el('label',{},'Stichwörter',tagInput),el('label',{},'Aufnahmedatum korrigieren',dateInput),el('label',{},'Ortsname ergänzen',placeInput),...(P.coords(p)?[el('p',{class:'help'},p.demo?'Beispielort: '+P.demoMeta[p.demo].where:'GPS-Daten vorhanden')]:[]),manage);controls.append(fileBox,actions);syncAuto();display(false);
  }catch{old.replaceChildren(el('p',{},'Bild konnte nicht geöffnet werden.'));}
 }
@@ -890,7 +890,7 @@ async function exportBookBackup(){
    $('backupProgress').value=entries.length;
   }
   const bytes=BookBackup.serialize(book,entries),day=new Date().toISOString().slice(0,10);
-  download(bytes,'Miro-Fotobuch-'+day+'.miro');
+  download(bytes,'Lumi-Fotobuch-'+day+'.miro');
   status.textContent='Sicherung heruntergeladen. Die Datei enthält '+ids.length+' '+(ids.length===1?'Foto':'Fotos')+' und das Layout.';
  }catch(e){status.textContent=e.message||'Sicherung konnte nicht erstellt werden.';}
  finally{backupUI(false);}
@@ -1258,7 +1258,7 @@ async function exportBook(){
  for(const id of ['export','generate','title','layout','format'])$(id).disabled=true;
  const fmt=state.format,dim=B.format(fmt),pages=bookPagesNow(ids),title=state.title;
  try{const images=[];for(const [i,page] of pages.entries()){say('PDF wird erstellt: '+(i+1)+' / '+pages.length);const c=pageCanvas(Math.round(Math.max(...dim)*240/25.4),fmt);await paint(c,page,title,i,pages.length,false,fmt);const b=await jpeg(c,.92);images.push({width:c.width,height:c.height,bytes:new Uint8Array(await b.arrayBuffer())});c.width=c.height=1;}
- const pdf=S.encodePDF(images,...dim);const url=URL.createObjectURL(pdf);const link=el('a',{href:url,download:'Miro-Fotobuch-Vorschau-'+fmt+'.pdf'});document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);say('Vorschau-PDF erstellt: '+pages.length+' Seiten, '+B.dimensions(fmt)+'.');
+ const pdf=S.encodePDF(images,...dim);const url=URL.createObjectURL(pdf);const link=el('a',{href:url,download:'Lumi-Fotobuch-Vorschau-'+fmt+'.pdf'});document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);say('Vorschau-PDF erstellt: '+pages.length+' Seiten, '+B.dimensions(fmt)+'.');
  }catch(e){say('PDF nicht erstellt. '+(e.message||'Prüfe die Bilder.'));}
  finally{busy=false;for(const id of ['export','generate','title','layout','format'])$(id).disabled=false;if(active==='book')renderBook();}
 }
@@ -1315,7 +1315,7 @@ async function createMemory(){
  }));
  const failed=pending.find(v=>v.status==='rejected');if(failed)throw failed.reason;
  const movie=await P.clip(pending.map(x=>x.value),title,kind,S.draw,(seconds,max)=>{status.textContent='Film wird erstellt: '+seconds+' / '+max+' Sekunden. Tab bitte offen lassen.';},$('aspect').value);
- movieURL=URL.createObjectURL(movie);const file='Miro-Erinnerungsfilm.'+(movie.type.includes('mp4')?'mp4':'webm');
+ movieURL=URL.createObjectURL(movie);const file='Lumi-Erinnerungsfilm.'+(movie.type.includes('mp4')?'mp4':'webm');
  host.replaceChildren(el('video',{src:movieURL,controls:'',playsinline:'','aria-label':'Dein Erinnerungsfilm'}),el('a',{href:movieURL,download:file,class:'saveMovie'},'Film herunterladen'));
  }catch(e){status.textContent=e.message||'Film konnte nicht erstellt werden.';}
  finally{opened.forEach(o=>o.close());movieBusy=false;if(active==='memory')renderMemory();}
@@ -1352,7 +1352,7 @@ async function openShare(){
  $('shareList').replaceChildren(...items.map(p=>el('li',{},p.name)));
  const status=$('shareStatus');status.textContent='Kopien werden vorbereitet …';dialog.showModal();
  try{
-  const files=[];for(const [i,p] of items.entries()){if(idx!==shareVersion)return;const name='Miro-Foto-'+String(i+1).padStart(2,'0')+'.jpg';files.push({name,blob:await photoCopy(p),theme:themes(p)[0]||'Sonstige'});}
+  const files=[];for(const [i,p] of items.entries()){if(idx!==shareVersion)return;const name='Lumi-Foto-'+String(i+1).padStart(2,'0')+'.jpg';files.push({name,blob:await photoCopy(p),theme:themes(p)[0]||'Sonstige'});}
   if(idx!==shareVersion||!dialog.open)return;sharePack=files;
   $('shareFiles').disabled=!navigator.canShare?.({files:files.map(x=>new File([x.blob],x.name,{type:'image/jpeg'}))});$('shareDownload').disabled=false;$('shareThemes').disabled=false;
   status.textContent='Bereit. Du entscheidest, wohin die Kopien gehen.';
@@ -1361,7 +1361,7 @@ async function openShare(){
 async function distribute(){
  if(!sharePack.length)return;
  const files=sharePack.map(x=>new File([x.blob],x.name,{type:'image/jpeg'}));
- try{await navigator.share({files,title:'Miro'});$('shareStatus').textContent='Kopien an die gewählte App übergeben.';}
+ try{await navigator.share({files,title:'Lumi'});$('shareStatus').textContent='Kopien an die gewählte App übergeben.';}
  catch(e){if(e.name!=='AbortError')$('shareStatus').textContent='Direktes Teilen nicht möglich. Lade die Kopien herunter.';}
 }
 async function downloadShare(group){
@@ -1369,7 +1369,7 @@ async function downloadShare(group){
  const fileSet=[...sharePack];const status=$('shareStatus');status.textContent='Download wird vorbereitet …';
  try{if(!group&&fileSet.length===1)download(fileSet[0].blob,fileSet[0].name);else{
  const data=await C.zip(fileSet.map(x=>[(group?x.theme+'/':'')+x.name,x.blob]));
- download(data,group?'Miro-Themen.zip':'Miro-Fotos.zip');
+ download(data,group?'Lumi-Themen.zip':'Lumi-Fotos.zip');
  }status.textContent='Download bereit. Die Originale wurden nicht geändert.';}
  catch{status.textContent='Download konnte nicht erstellt werden.';}
 }
@@ -1470,7 +1470,7 @@ async function createPrint(){
    status.textContent='Doppelseite '+(j+1)+' von '+plan.total/2+' wird erstellt …';await word();await printPaint(canvas,job,'inside',j,false);images.push(await shot());
   }
   const inside=S.encodePDF(images,...plan.inside.size,{icc,trim:plan.inside.trim});
-  const stem='Miro_Saal_'+plan.key+'_'+plan.total+'-Seiten',coverFile=stem+'_Umschlag.pdf',insideFile=stem+'_Innenseiten.pdf';
+  const stem='Lumi_Saal_'+plan.key+'_'+plan.total+'-Seiten',coverFile=stem+'_Umschlag.pdf',insideFile=stem+'_Innenseiten.pdf';
   const info='Saal Digital · '+plan.prod.label+'\nHardcover glänzend, unwattiert, Fotopapier matt, Standard-Barcode, keine Veredelung, ohne Logo.\n'+plan.total+' Innenseiten ('+plan.total/2+' Doppelseiten), davon '+plan.padded+' leer.\nBei Saal das passende Produkt und die gleiche Seitenzahl wählen: Gestalten > PDF-Upload. Umschlag und Innenseiten getrennt hochladen. Vorschau vor der Bestellung prüfen.\n'+Print.upload+'\nMaße: '+Print.spec+' (geprüft '+Print.profileDate+').\n'+printWarnings(job)+'\n';
   status.textContent='Druckpaket wird gepackt …';await word();
   const zip=await C.zip([[coverFile,cover],[insideFile,inside],['Druckhinweise.txt',new Blob([info],{type:'text/plain;charset=utf-8'})]]);
@@ -1527,7 +1527,7 @@ $('format').addEventListener('change',async e=>{closePageEditor();state.format=e
 $('workDismiss').addEventListener('click',()=>{$('workMeter').hidden=true;$('workLive').textContent='';});
 $('folderFiles').addEventListener('change',e=>importFiles([...e.target.files].filter(f=>!f.name.startsWith('.'))));
 $('query').addEventListener('input',()=>{clearTimeout(searchTimer);pageIndex=0;searchTimer=setTimeout(render,90);});
-for(const [v,n] of [['gps','Mit Standort'],['duplicates','Exakte Duplikate'],['quality','Alle Qualitätshinweise'],['screenshots','Screenshots (Name oder Ordner)'],['black','Fast schwarze Fotos'],['dark','Sehr dunkle Fotos'],['soft','Möglicherweise unscharf'],['metadata','Metadaten prüfen'],['hidden','Ausgeblendet'],['trash','Miro-Papierkorb'],['missing','Originale nicht gefunden']])$('filter').append(el('option',{value:v},n));
+for(const [v,n] of [['gps','Mit Standort'],['duplicates','Exakte Duplikate'],['quality','Alle Qualitätshinweise'],['screenshots','Screenshots (Name oder Ordner)'],['black','Fast schwarze Fotos'],['dark','Sehr dunkle Fotos'],['soft','Möglicherweise unscharf'],['metadata','Metadaten prüfen'],['hidden','Ausgeblendet'],['trash','Lumi-Papierkorb'],['missing','Originale nicht gefunden']])$('filter').append(el('option',{value:v},n));
 $('mapToggle').addEventListener('click',e=>{const panel=$('mapPanel');panel.hidden=!panel.hidden;e.currentTarget.setAttribute('aria-expanded',String(!panel.hidden));e.currentTarget.textContent=panel.hidden?'Karte anzeigen':'Karte ausblenden';if(!panel.hidden)renderMap(resultPhotos());});
 $('filterToggle').addEventListener('click',e=>{const panel=$('filterPanel');panel.hidden=!panel.hidden;e.currentTarget.setAttribute('aria-expanded',String(!panel.hidden));render();});$('clearFilters').addEventListener('click',resetGalleryFilters);$('skipScreens').addEventListener('change',()=>{state.skipScreens=$('skipScreens').checked;if(state.skipScreens&&topic==='Screenshots')topic='';save();pageIndex=0;render();});$('checkArchive').addEventListener('click',checkArchive);
 $('selectMode').addEventListener('click',()=>{selectionMode=!selectionMode;if(!selectionMode)galleryChoice.clear();render();});
